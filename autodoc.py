@@ -420,56 +420,6 @@ def criar_pagina_novo_documento():
     )
     descricao.pack(anchor="w", padx=20, pady=(0, 20))
 
-    # Preenche os campos com informações fictícias para facilitar os testes.
-    def preencher_dados_teste():
-        dados_teste = {
-            "nome": "João da Silva",
-            "cpf": "529.982.247-25",
-            "endereco": "Rua das Flores, 123, Centro, Pelotas/RS",
-            "telefone": "53999999999",
-            "hospedes": "2",
-            "convidados": "5",
-            "motivo_evento": "Aniversário",
-            "checkin": "20/12/2026",
-            "checkout": "25/12/2026",
-            "valor_total": "2000,00",
-            "valor_reserva": "500,00"
-        }
-
-        campos = [
-            campo_nome,
-            campo_cpf,
-            campo_endereco,
-            campo_telefone,
-            campo_hospedes,
-            campo_convidados,
-            campo_motivo_evento,
-            campo_checkin,
-            campo_checkout,
-            campo_valor_total,
-            campo_reserva
-        ]
-
-        valores = list(dados_teste.values())
-
-        # Insere cada dado de teste no campo correspondente.
-        for campo, valor in zip(campos, valores):
-            campo.delete(0, "end")
-            campo.insert(0, valor)
-
-        atualizar_saldo()
-
-    btn_dados_teste = ctk.CTkButton(
-        formulario,
-        text="Preencher dados de teste",
-        height=40,
-        fg_color="#455A64",
-        hover_color="#37474F",
-        command=preencher_dados_teste
-    )
-
-    btn_dados_teste.pack(fill="x", padx=20, pady=(5, 15))
-
     secao_locatario = ctk.CTkLabel(
         formulario,
         text="Dados da locatária",
@@ -744,10 +694,10 @@ def criar_pagina_novo_documento():
             data_saida = None
             erros.append("Data de saída inválida. Use DD/MM/AAAA.")
 
-        # A data de saída precisa ser posterior à data de entrada.
+        # A data de saída não pode ser anterior à data de entrada.
         if data_entrada and data_saida:
-            if data_saida <= data_entrada:
-                erros.append("A saída deve ser posterior à entrada.")
+            if data_saida < data_entrada:
+                erros.append("A saída não pode ser anterior à entrada.")
 
         # Converte e valida o valor total do aluguel.
         try:
